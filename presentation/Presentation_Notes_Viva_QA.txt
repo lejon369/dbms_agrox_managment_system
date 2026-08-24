@@ -1,0 +1,13 @@
+DBMS LAB VIVA DEFENSE PREPARATION GUIDE:
+
+Q1: How do you enforce a true One-to-One relationship in MySQL?
+A1: By declaring the Foreign Key column (farmer_profiles.farmer_id) as UNIQUE and NOT NULL, ensuring no farmer can have more than one profile.
+
+Q2: Why is farm_crops a junction table?
+A2: A farm can cultivate many crops across seasons, and a crop can be cultivated across many farms. This M:N relationship is resolved into two 1:M relationships with a composite unique constraint.
+
+Q3: What is the benefit of using trg_update_harvest_status trigger?
+A3: It ensures data consistency. As soon as a harvest date is logged, the cultivation status automatically changes to 'Harvested' within the database transaction.
+
+Q4: What is the purpose of GetFarmerReport stored procedure?
+A4: It encapsulates a complex multi-table relational join (farmers, profiles, farms, farm_crops, crops) into a reusable, compiled database routine.

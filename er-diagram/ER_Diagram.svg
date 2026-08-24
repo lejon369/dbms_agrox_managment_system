@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="100%" height="100%" style="background:#f8fafc; font-family:system-ui, -apple-system, sans-serif;">
+  <defs>
+    <style>
+      .entity { fill: #ffffff; stroke: #2e7d32; stroke-width: 2; rx: 8; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.06)); }
+      .header { fill: #2e7d32; }
+      .header-text { fill: #ffffff; font-weight: bold; font-size: 14px; }
+      .pk { fill: #b91c1c; font-weight: bold; font-size: 12px; }
+      .fk { fill: #1d4ed8; font-weight: bold; font-size: 12px; }
+      .attr { fill: #334155; font-size: 12px; }
+      .conn { stroke: #475569; stroke-width: 2; fill: none; }
+      .card-badge { fill: #e2e8f0; stroke: #64748b; stroke-width: 1; rx: 4; }
+      .card-text { font-size: 11px; font-weight: bold; fill: #0f172a; }
+    </style>
+  </defs>
+  
+  <text x="40" y="45" font-size="22" font-weight="bold" fill="#14532d">AGRO-X — Entity Relationship Diagram (MySQL 8.x)</text>
+  <text x="40" y="70" font-size="13" fill="#64748b">University DBMS Lab Course | Presentation: 22 August 2026 | Strict Crow's Foot Cardinalities</text>
+
+  <!-- Connectors -->
+  <!-- farmers to farmer_profiles (1:1) -->
+  <line x1="280" y1="180" x2="380" y2="180" class="conn" />
+  <rect x="305" y="168" width="50" height="22" class="card-badge" />
+  <text x="312" y="183" class="card-text">1 : 1</text>
+
+  <!-- farmers to farms (1:M) -->
+  <line x1="160" y1="310" x2="160" y2="390" class="conn" />
+  <rect x="135" y="338" width="50" height="22" class="card-badge" />
+  <text x="142" y="353" class="card-text">1 : M</text>
+
+  <!-- farms to farm_crops (1:M) -->
+  <line x1="280" y1="480" x2="380" y2="480" class="conn" />
+  <rect x="305" y="468" width="50" height="22" class="card-badge" />
+  <text x="312" y="483" class="card-text">1 : M</text>
+
+  <!-- crops to farm_crops (1:M) -->
+  <line x1="620" y1="480" x2="720" y2="480" class="conn" />
+  <rect x="645" y="468" width="50" height="22" class="card-badge" />
+  <text x="652" y="483" class="card-text">M : 1</text>
+
+  <!-- crops to crop_prices (1:M) -->
+  <line x1="840" y1="390" x2="840" y2="310" class="conn" />
+  <rect x="815" y="338" width="50" height="22" class="card-badge" />
+  <text x="822" y="353" class="card-text">1 : M</text>
+
+  <!-- farms to recommendations (1:M) -->
+  <path d="M 280 430 L 490 290" class="conn" />
+  <rect x="350" y="330" width="50" height="22" class="card-badge" />
+  <text x="357" y="345" class="card-text">1 : M</text>
+
+  <!-- 1. FARMERS -->
+  <g transform="translate(40, 110)">
+    <rect width="240" height="200" class="entity" />
+    <path d="M 0,0 H 240 V 36 H 0 Z" class="header" />
+    <text x="15" y="24" class="header-text">farmers</text>
+    <text x="15" y="60" class="pk">PK  farmer_id (INT, AI)</text>
+    <text x="15" y="85" class="attr">name (VARCHAR(100), NOT NULL)</text>
+    <text x="15" y="110" class="attr">phone (VARCHAR(20), UNIQUE, NOT NULL)</text>
+    <text x="15" y="135" class="attr">email (VARCHAR(100), UNIQUE)</text>
+    <text x="15" y="160" class="attr">address (VARCHAR(255), NOT NULL)</text>
+    <text x="15" y="185" class="attr">created_at (DATETIME, TIMESTAMP)</text>
+  </g>
+
+  <!-- 2. FARMER_PROFILES (1:1) -->
+  <g transform="translate(380, 110)">
+    <rect width="250" height="190" class="entity" style="stroke:#b45309;" />
+    <path d="M 0,0 H 250 V 36 H 0 Z" fill="#b45309" />
+    <text x="15" y="24" class="header-text">farmer_profiles (1:1)</text>
+    <text x="15" y="60" class="pk">PK  profile_id (INT, AI)</text>
+    <text x="15" y="85" class="fk">FK  farmer_id (UNIQUE, NOT NULL)</text>
+    <text x="15" y="110" class="attr">nid_number (VARCHAR(30), UNIQUE)</text>
+    <text x="15" y="135" class="attr">experience_years (INT)</text>
+    <text x="15" y="160" class="attr">total_land (DECIMAL(10,2))</text>
+    <text x="15" y="180" class="attr">created_at (DATETIME)</text>
+  </g>
+
+  <!-- 3. RECOMMENDATIONS -->
+  <g transform="translate(700, 110)">
+    <rect width="250" height="190" class="entity" style="stroke:#be123c;" />
+    <path d="M 0,0 H 250 V 36 H 0 Z" fill="#be123c" />
+    <text x="15" y="24" class="header-text">recommendations</text>
+    <text x="15" y="60" class="pk">PK  recommendation_id (INT, AI)</text>
+    <text x="15" y="85" class="fk">FK  farm_id (INT, NOT NULL)</text>
+    <text x="15" y="110" class="fk">FK  crop_id (INT, NOT NULL)</text>
+    <text x="15" y="135" class="attr">recommendation_text (TEXT)</text>
+    <text x="15" y="160" class="attr">recommended_date (DATETIME)</text>
+    <text x="15" y="180" class="attr">status (ENUM)</text>
+  </g>
+
+  <!-- 4. FARMS -->
+  <g transform="translate(40, 390)">
+    <rect width="240" height="210" class="entity" />
+    <path d="M 0,0 H 240 V 36 H 0 Z" class="header" />
+    <text x="15" y="24" class="header-text">farms</text>
+    <text x="15" y="60" class="pk">PK  farm_id (INT, AI)</text>
+    <text x="15" y="85" class="fk">FK  farmer_id (INT, NOT NULL)</text>
+    <text x="15" y="110" class="attr">farm_name (VARCHAR(150), NOT NULL)</text>
+    <text x="15" y="135" class="attr">location (VARCHAR(150), NOT NULL)</text>
+    <text x="15" y="160" class="attr">land_size (DECIMAL(10,2), NOT NULL)</text>
+    <text x="15" y="185" class="attr">soil_type (VARCHAR(50), NOT NULL)</text>
+    <text x="15" y="202" class="attr">created_at (DATETIME)</text>
+  </g>
+
+  <!-- 5. FARM_CROPS (M:N Junction) -->
+  <g transform="translate(380, 380)">
+    <rect width="240" height="230" class="entity" style="stroke:#1d4ed8;" />
+    <path d="M 0,0 H 240 V 36 H 0 Z" fill="#1d4ed8" />
+    <text x="15" y="24" class="header-text">farm_crops (M:N Junction)</text>
+    <text x="15" y="60" class="pk">PK  farm_crop_id (INT, AI)</text>
+    <text x="15" y="85" class="fk">FK  farm_id (INT, NOT NULL)</text>
+    <text x="15" y="110" class="fk">FK  crop_id (INT, NOT NULL)</text>
+    <text x="15" y="135" class="attr">planting_date (DATE, NOT NULL)</text>
+    <text x="15" y="160" class="attr">harvest_date (DATE, NULL)</text>
+    <text x="15" y="185" class="attr">quantity (DECIMAL(10,2))</text>
+    <text x="15" y="205" class="attr">status (ENUM: Planted/Growing/Harvested)</text>
+  </g>
+
+  <!-- 6. CROPS -->
+  <g transform="translate(720, 390)">
+    <rect width="230" height="190" class="entity" />
+    <path d="M 0,0 H 230 V 36 H 0 Z" class="header" />
+    <text x="15" y="24" class="header-text">crops</text>
+    <text x="15" y="60" class="pk">PK  crop_id (INT, AI)</text>
+    <text x="15" y="85" class="attr">crop_name (VARCHAR(100), UNIQUE)</text>
+    <text x="15" y="110" class="attr">season (VARCHAR(50), NOT NULL)</text>
+    <text x="15" y="135" class="attr">soil_type (VARCHAR(50), NOT NULL)</text>
+    <text x="15" y="160" class="attr">average_price (DECIMAL(10,2))</text>
+  </g>
+</svg>

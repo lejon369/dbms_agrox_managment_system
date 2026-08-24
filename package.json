@@ -1,0 +1,15 @@
+{
+  "name": "agro-x-dbms-lab-project",
+  "version": "1.0.0",
+  "description": "AGRO-X Smart Agriculture DBMS Lab Project",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix app-source-code",
+    "build": "npm run build --prefix app-source-code",
+    "preview": "npm run preview --prefix app-source-code",
+    "install:frontend": "npm install --prefix app-source-code",
+    "install:backend": "npm install --prefix backend-mysql",
+    "install:all": "npm install --prefix app-source-code && npm install --prefix backend-mysql",
+    "start:backend": "npm start --prefix backend-mysql"
+  }
+}
