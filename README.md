@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AGRO-X — Smart Agriculture Management System
 ### University DBMS Lab Course Project
 **Database Technology:** MySQL 8.x (InnoDB Engine)
@@ -50,3 +51,7 @@ CALL GetFarmerReport(1);
 UPDATE farm_crops SET harvest_date = '2026-08-20' WHERE farm_crop_id = 1;
 SELECT * FROM farm_crops WHERE farm_crop_id = 1;
 ```
+=======
+# dbms_agrox_managment_system
+lab project task
+>>>>>>> 36ac9bb5473be71b1df88522a5bbb2ea40ff205c
